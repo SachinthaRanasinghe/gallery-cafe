@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>JNTU Hyderabad</title>
+    <!--Tab title-->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css"
+    />
+    <link rel="stylesheet" href="./Style/About.css" />
+    <!--linking style sheet-->
+  </head>
+  <body>
+    <!-- Header Section -->
+    <section class="sub-header">
+      <nav>
+        <a
+          href="index.html"
+          style="
+            color: #fff;
+            text-decoration: none;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-decoration: underline;
+          "
+        >
+          Gallery Café
+        </a>
+        <div class="nav-links" id="navLinks">
+          <i class="fa fa-times" onclick="hideMenu()"></i>
+          <ul>
+            <li><a href="index.html">HOME</a></li>
+            <li><a href="aboutUs.html">ABOUT</a></li>
+            <li><a href="items.html">MENU </a></li>
+            <li><a href="Reservation.html">RESERVATION</a></li>
+            <li><a href="contactUs.html">CONTACT</a></li>
+          </ul>
+        </div>
+        <i class="fa fa-bars" onclick="showMenu()"></i>
+      </nav>
+      <h1>About Us</h1>
+    </section>
+    <!-- About JNTUH section-->
+    <section class="about-us">
+      <div class="row">
+        <div class="about-col">
+          <h1>Gallery Café</h1>
+          <p style=""></p>
+          <br />
+          <p>
+            We take pride in sourcing the finest coffee beans from sustainable
+            farms around the world. Our skilled baristas are artisans in their
+            own right, crafting each cup with precision and love. Whether you
+            crave a classic espresso, a velvety latte, or a bold cold brew, our
+            menu offers a diverse range of coffee experiences.
+          </p>
+
+          <a href="items.html" class="hero-btn red-btn">Explore Now!</a>
+        </div>
+        <div class="about-col">
+          <img src="images/cafe.webp" alt="team-of-people-in-conference" />
+        </div>
+      </div>
+    </section>
+    <!-- Footer -->
+    <section class="footer">
+      <h4>ABOUT US</h4>
+      <p>Gallery cafe</p>
+
+      <div class="icons">
+        <i class="fa fa-facebook"></i>
+        <i class="fa fa-twitter"></i>
+        <i class="fa fa-instagram"></i>
+        <i class="fa fa-linkedin"></i>
+      </div>
+      <p>Made with <i class="fa fa-heart-o"></i></p>
+    </section>
+
+    <!-- JS for menu toggle -->
+    <script>
+      var navLinks = document.getElementById("navLinks");
+      function showMenu() {
+        console.log("menu clicked!");
+        navLinks.style.right = "0";
+      }
+      function hideMenu() {
+        console.log("close clicked!");
+        navLinks.style.right = "-200px";
+      }
+    </script>
+  </body>
+</html>

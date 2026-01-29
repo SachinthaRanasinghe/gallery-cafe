@@ -1,0 +1,36 @@
+# Database Configuration
+PHP/db_config.php
+
+# IDE and Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Logs
+*.log
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Environment files
+.env
+.env.local
+
+# Backup files
+*.bak
+*.backup
+
+# System files
+Thumbs.db
+Desktop.ini
+
+# PHP cache
+*.cache
+
+# Workspace settings that might contain local paths
+*.code-workspace

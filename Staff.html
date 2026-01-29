@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JNTU Hyderabad</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css"
+    />
+    <link rel="stylesheet" href="./Style/Register.css" />
+    <style>
+      /* Button Container Styles */
+      .button-container {
+        text-align: center;
+        margin-top: 50px;
+      }
+
+      .styled-button {
+        font-size: 1.2rem;
+        padding: 15px 30px;
+        background-color: #28a745;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        transition: background-color 0.3s ease, transform 0.3s ease;
+        margin: 10px;
+        text-decoration: none; /* Remove if using as <a> tag */
+        display: inline-block; /* Ensures the button stays on the same line */
+        background-size: cover;
+        background-position: center;
+        overflow: hidden;
+      }
+
+      .styled-button:hover {
+        background-color: #218838;
+        transform: scale(1.05);
+      }
+
+      /* Button 1 background image */
+      .styled-button.button1 {
+        background-image: url("./images/bac-2.jpeg");
+      }
+
+      /* Button 2 background image */
+      .styled-button.button2 {
+        background-image: url("./images/bac-1.avif");
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header Section -->
+    <section
+      style="
+        background-image: linear-gradient(
+            rgba(4, 9, 30, 0.7),
+            rgba(4, 9, 30, 0.7)
+          ),
+          url(./images/bac-3.jpeg);
+      "
+      class="sub-header"
+    >
+      <nav>
+        <a
+          href="index.html"
+          style="
+            color: #fff;
+            text-decoration: none;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-decoration: underline;
+          "
+        >
+          Gallery Café
+        </a>
+        <div class="nav-links" id="navLinks">
+          <i class="fa fa-times" onclick="hideMenu()"></i>
+          <ul>
+            <li><a href="Home.html">HOME</a></li>
+            
+            
+           
+          </ul>
+        </div>
+      </nav>
+      <h1>STAFF</h1>
+    </section>
+
+    <!-- Button Container -->
+    <section class="facilities">
+      <h1>Orders & Reservation</h1>
+      <p>Manage orders and Reservations</p>
+      <div onclick="" class="row">
+        <div class="facilities-col">
+          <img
+            src="images/tables.jpeg"
+            alt="Library Image"
+            class="facilities-col-img"
+          />
+
+          <h3>RESERVATION</h3>
+          <p>
+           Comferm or cancel the reservation 
+          </p>
+          <button
+      onclick="window.location.href = './PHP/view_Reservation.php';"
+      style="font-size: 18px; padding: 15px 30px; background-color: #28a745; color: white; border: none; border-radius: 10px; cursor: pointer; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); transition: background-color 0.3s ease, transform 0.3s ease;"
+      onmouseover="this.style.backgroundColor='#218838'; this.style.transform='scale(1.05)';"
+      onmouseout="this.style.backgroundColor='#28a745'; this.style.transform='scale(1)';"
+    >
+      RESERVATIONS
+        </div>
+
+        <div class="facilities-col">
+          <img
+            src="images/cafeteria.jpg"
+            alt="cafeteria"
+            class="facilities-col-img"
+          />
+          <h3>ORDERS</h3>
+          <p>
+          Accept the order cancel the order 
+          </p>
+          <button
+      onclick="window.location.href = './PHP/view_orders.php';"
+      style="font-size: 18px; padding: 15px 30px; background-color: #28a745; color: white; border: none; border-radius: 10px; cursor: pointer; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); transition: background-color 0.3s ease, transform 0.3s ease;"
+      onmouseover="this.style.backgroundColor='#218838'; this.style.transform='scale(1.05)';"
+      onmouseout="this.style.backgroundColor='#28a745'; this.style.transform='scale(1)';"
+    >
+      ORDERS
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <section class="footer">
+      <h4>STAFF</h4>
+      <p>Gallery CAFEE</p>
+    
+      <div class="icons">
+        <i class="fa fa-facebook"></i>
+        <i class="fa fa-twitter"></i>
+        <i class="fa fa-instagram"></i>
+        <i class="fa fa-linkedin"></i>
+      </div>
+      <p> <i class="fa fa-heart-o"></i></p>
+    </section>
+
+    <!-- JS for menu toggle -->
+    <script>
+      var navLinks = document.getElementById("navLinks");
+      function showMenu() {
+        console.log("menu clicked!");
+        navLinks.style.right = "0";
+      }
+      function hideMenu() {
+        console.log("close clicked!");
+        navLinks.style.right = "-200px";
+      }
+    </script>
+  </body>
+</html>

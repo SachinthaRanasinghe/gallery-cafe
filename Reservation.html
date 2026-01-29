@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Restaurant Table Reservation</title>
+    <link rel="stylesheet" href="./Style/Register.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css"
+    />
+  </head>
+  <body>
+    <!-- Header Section -->
+    <header
+      style="
+        background-image: linear-gradient(
+            rgba(4, 9, 30, 0.7),
+            rgba(4, 9, 30, 0.7)
+          ),
+          url(./images/bac-3.jpeg);
+      "
+      class="sub-header"
+    >
+      <nav>
+        <a
+          href="index.html"
+          style="
+            color: #fff;
+            text-decoration: none;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-decoration: underline;
+          "
+          >Gallery Café</a
+        >
+        <div class="nav-links" id="navLinks">
+          <i class="fa fa-times" onclick="hideMenu()"></i>
+          <ul>
+            <li><a href="index.html">HOME</a></li>
+            <li><a href="aboutUs.html">ABOUT</a></li>
+            <li><a href="items.html">MENU</a></li>
+            <li><a href="Reservation.html">RESERVATION</a></li>
+            <li><a href="contactUs.html">CONTACT</a></li>
+          </ul>
+        </div>
+        <i class="fa fa-bars" onclick="showMenu()"></i>
+      </nav>
+      <h1>TABLE RESERVATION</h1>
+    </header>
+
+    <!-- Reservation Form Section -->
+    <section class="contact-us">
+      <div class="row">
+        <div class="contact-col">
+        
+        <div class="contact-col">
+          <form action="./PHP/Reservation.php" method="POST">
+            <input type="text" name="name" placeholder="Name" required />
+            <input
+              type="email"
+              name="email"
+              placeholder="Email Address"
+              required
+            />
+            <input
+              type="tel"
+              name="phone"
+              placeholder="Phone Number"
+              required
+            />
+            <label for="reservation-date-time">Reservation Date & Time</label>
+            <input
+              type="datetime-local"
+              id="reservation-date-time"
+              name="reservation-date-time"
+              required
+            />
+            <select name="party-size" id="party-size" required>
+              <option value="" disabled selected>Select Party Size</option>
+              <option value="1">1 person</option>
+              <option value="2">2 people</option>
+              <option value="3">3 people</option>
+              <option value="4">4 people</option>
+              <option value="5">5 people</option>
+              <option value="6">6 people</option>
+              <option value="7">7 people</option>
+              <option value="8">8 people</option>
+              <option value="9">9 people</option>
+              <option value="10">10 people</option>
+              <option value="larger">
+                Larger Party (please specify in comments)
+              </option>
+            </select>
+            <textarea
+              name="special-requests"
+              placeholder="Special Requests"
+            ></textarea>
+            <button type="submit" class="hero-btn red-btn">Book Table</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <h4>ABOUT US</h4>
+      <p>Gallery Cafe</p>
+      
+      <div class="icons">
+        <i class="fa fa-facebook"></i>
+        <i class="fa fa-twitter"></i>
+        <i class="fa fa-instagram"></i>
+        <i class="fa fa-linkedin"></i>
+      </div>
+      <p>Made with <i class="fa fa-heart-o"></i></p>
+    </footer>
+
+    <!-- JavaScript for menu toggle -->
+    <script>
+      var navLinks = document.getElementById("navLinks");
+      function showMenu() {
+        navLinks.style.right = "0";
+      }
+      function hideMenu() {
+        navLinks.style.right = "-200px";
+      }
+
+      // JavaScript to display a popup message
+      window.onload = function () {
+        if (window.location.search.includes("success=1")) {
+          alert("Reservation successful!");
+        }
+      };
+    </script>
+  </body>
+</html>

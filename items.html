@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Restaurant Menu</title>
+    <link
+      rel="stylesheet"
+      href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css"
+    />
+    <link rel="stylesheet" href="./Style/items.css" />
+    <style>
+      .cart {
+        position: fixed;
+        top: 0;
+        right: 0;
+        background: #fff;
+        width: 350px;
+        height: 100%;
+        transform: translateX(100%);
+        transition: transform 0.3s ease-in-out;
+        padding: 20px;
+        z-index: 1000;
+        overflow-y: auto;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        border-left: 2px solid #4caf50; /* Green border for a fresh look */
+      }
+
+      .cart.show {
+        transform: translateX(0);
+      }
+
+      .cart h2 {
+        font-size: 26px;
+        margin-bottom: 15px;
+        color: #333;
+        font-weight: bold;
+        border-bottom: 2px solid #4caf50; /* Border under the header */
+        padding-bottom: 10px;
+      }
+
+      .cart p {
+        font-size: 16px;
+        color: #555;
+        margin: 10px 0;
+      }
+
+      .cart-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 10px 0;
+        border-bottom: 1px solid #ddd;
+      }
+
+      .cart-item img {
+        width: 60px;
+        height: 60px;
+        object-fit: cover;
+        border-radius: 5px;
+      }
+
+      .cart-item .details {
+        flex: 1;
+        margin-left: 10px;
+      }
+
+      .cart-item .remove-item-btn {
+        background-color: #f44336;
+        color: white;
+        border: none;
+        padding: 5px 10px;
+        cursor: pointer;
+        border-radius: 5px;
+        transition: background-color 0.3s ease;
+      }
+
+      .cart-item .remove-item-btn:hover {
+        background-color: #d32f2f;
+      }
+
+      .cart-total {
+        margin-top: 20px;
+        font-size: 20px;
+        text-align: right;
+        font-weight: bold;
+        border-top: 1px solid #ddd;
+        padding-top: 10px;
+        color: #333;
+      }
+
+      .cart-total span {
+        color: #4caf50;
+      }
+
+      .close-cart-btn {
+        background-color: #333;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        cursor: pointer;
+        float: right;
+        border-radius: 5px;
+        transition: background-color 0.3s ease;
+      }
+
+      .close-cart-btn:hover {
+        background-color: #555;
+      }
+
+      .order-section {
+        margin-top: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        border-top: 1px solid #ddd;
+        padding-top: 10px;
+      }
+
+      .order-section label {
+        font-size: 16px;
+        color: #333;
+      }
+
+      .customer-name-input {
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        font-size: 16px;
+        width: 100%;
+      }
+
+      .order-section button {
+        background-color: #4caf50;
+        color: white;
+        border: none;
+        padding: 10px;
+        font-size: 1rem;
+        cursor: pointer;
+        border-radius: 5px;
+        transition: transform 0.3s ease, background-color 0.3s ease;
+      }
+
+      .order-section button:hover {
+        background-color: #388e3c;
+        transform: scale(1.05);
+      }
+
+      .menu-item img {
+        width: 100%; /* Ensure the image takes up full width of its container */
+        height: 200px; /* Set a fixed height to maintain uniformity */
+        object-fit: cover; /* Maintain aspect ratio and cover the container */
+        border-radius: 8px; /* Optional: Add border radius for a rounded look */
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Optional: Add box shadow for depth */
+      }
+
+      .view-cart-btn {
+        background-color: #f44336;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        font-size: 1rem;
+        cursor: pointer;
+        border-radius: 5px;
+        transition: background-color 0.3s ease;
+      }
+
+      .view-cart-btn:hover {
+        background-color: #d32f2f;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header Section -->
+    <section class="sub-header">
+      <nav>
+        <a href="index.html" style="color: #fff; text-decoration: none; font-size: 1.5rem; font-weight: bold; text-decoration: underline;">Gallery Café</a>
+        <div class="nav-links" id="navLinks">
+          <i class="fa fa-times" onclick="hideMenu()"></i>
+          <ul>
+            <li><a href="index.html">HOME</a></li>
+            <li><a href="aboutUs.html">ABOUT</a></li>
+            <li><a href="items.html">MENU</a></li>
+            <li><a href="contactUs.html">CONTACT</a></li>
+          </ul>
+        </div>
+        <i class="fa fa-bars" onclick="showMenu()"></i>
+        <button onclick="toggleCart()" class="view-cart-btn">View Cart</button>
+        <!-- Button to toggle cart -->
+      </nav>
+      <h1>Our Menu</h1>
+      <br>
+      <button
+        onclick="window.location.href = './PHP/food_items.php';"
+        style="font-size: 18px; padding: 15px 30px; background-color: #28a745; color: white; border: none; border-radius: 10px; cursor: pointer; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); transition: background-color 0.3s ease, transform 0.3s ease;"
+        onmouseover="this.style.backgroundColor='#218838'; this.style.transform='scale(1.05)';"
+        onmouseout="this.style.backgroundColor='#28a745'; this.style.transform='scale(1)';"
+      >
+        Main Cousins
+      </button>
+      <button
+    onclick="window.location.href = 'index.html';"
+    style="font-size: 18px; padding: 15px 30px; background-color: #007bff; color: white; border: none; border-radius: 10px; cursor: pointer; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); transition: background-color 0.3s ease, transform 0.3s ease;"
+    onmouseover="this.style.backgroundColor='#0056b3'; this.style.transform='scale(1.05)';"
+    onmouseout="this.style.backgroundColor='#007bff'; this.style.transform='scale(1)';"
+  >
+    Back to Home
+  </button>
+    </section>
+
+    <br></br>
+
+    <!-- Menu Section -->
+    <section class="menu" id="menu">
+      <div class="menu-category">
+        <h2>Beverages</h2>
+        <div class="menu-items">
+          <div class="menu-item" data-name="Cappuccino" data-price="3.50" data-image="beverage1.jpg">
+            <img src="images/bac-4.jpeg" alt="Beverage 1" />
+            <p>Cappuccino</p>
+            <button onclick="askForQuantity(this)">Add to Cart</button>
+          </div>
+          <div class="menu-item" data-name="Mojito" data-price="4.00" data-image="beverage2.jpg">
+            <img src="images/Mojito.jpeg" alt="Beverage 2" />
+            <p>Mojito</p>
+            <button onclick="askForQuantity(this)">Add to Cart</button>
+          </div>
+          <div class="menu-item" data-name="Americano" data-price="4.00" data-image="beverage2.jpg">
+            <img src="images/Americano.jpeg" alt="Americano" />
+            <p>Americano</p>
+            <button onclick="askForQuantity(this)">Add to Cart</button>
+          </div>
+          <div class="menu-item" data-name="Mocha" data-price="4.00" data-image="beverage2.jpg">
+            <img src="images/Mocha.jpeg" alt="Mocha" />
+            <p>Mocha</p>
+            <button onclick="askForQuantity(this)">Add to Cart</button>
+          </div>
+          <div class="menu-item" data-name="Flat White" data-price="4.00" data-image="beverage2.jpg">
+            <img src="images/Flat White .webp" alt="Flat White" />
+            <p>Flat White</p>
+            <button onclick="askForQuantity(this)">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-category">
+        <h2>Desserts</h2>
+        <div class="menu-items">
+          <div class="menu-item" data-name="Cheesecake" data-price="5.00" data-image="dessert1.jpg">
+            <img src="images/cheesecake.jpeg" alt="Cheesecake" />
+            <p>Cheesecake</p>
+            <button onclick="askForQuantity(this)">Add to Cart</button>
+          </div>
+          <div class="menu-item" data-name="Chocolate Cake" data-price="4.50" data-image="dessert2.jpg">
+            <img src="images/Chocolate Chip Cookies.jpeg" alt="Chocolate Cake" />
+            <p>Chocolate Cake</p>
+            <button onclick="askForQuantity(this)">Add to Cart</button>
+          </div>
+          <div class="menu-item" data-name="Tiramisu" data-price="4.00" data-image="dessert3.jpg">
+            <img src="images/Tiramisu.jpeg" alt="Tiramisu" />
+            <p>Tiramisu</p>
+            <button onclick="askForQuantity(this)">Add to Cart</button>
+          </div>
+          <div class="menu-item" data-name="Lemon Tart" data-price="4.50" data-image="dessert4.jpg">
+            <img src="images/Panna Cotta.jpeg" alt="Lemon Tart" />
+            <p>Lemon Tart</p>
+            <button onclick="askForQuantity(this)">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cart Section -->
+    <div class="cart" id="cart">
+      <button onclick="toggleCart()" class="close-cart-btn">Close Cart</button>
+      <h2>Cart</h2>
+      <div id="cart-items">
+        <!-- Cart items will be dynamically added here -->
+      </div>
+      <div class="cart-total">
+        Total: $<span id="cart-total">0.00</span>
+      </div>
+      <div class="order-section">
+        <label for="customer-name">Customer Name:</label>
+        <input type="text" id="customer-name" class="customer-name-input" placeholder="Enter your name" />
+        <button id="order-btn" class="view-cart-btn" onclick="placeOrder();">Order</button>
+      </div>
+    </div>
+
+    <!-- Footer Section -->
+    <section class="footer">
+      <h4>ABOUT US</h4>
+      <p></p>
+      <div class="icons">
+        <i class="fa fa-facebook"></i>
+        <i class="fa fa-twitter"></i>
+        <i class="fa fa-instagram"></i>
+        <i class="fa fa-linkedin"></i>
+      </div>
+      <p>Made with <i class="fa fa-heart-o"></i></p>
+    </section>
+
+    <!-- JavaScript for menu toggle and cart functionality -->
+    <script src="./Java_Script/index.js"></script>
+    
+  </body>
+</html>

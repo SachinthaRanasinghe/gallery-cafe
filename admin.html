@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+      integrity="sha384-k6RqeWeci5ZR/Lv4MR0sA0FfDOMs2D3gTc4x4r9t1bQjNU6t1Nf4vmdy6p10uZTA"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="./Style/adminPanel.css" />
+  </head>
+  <body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div class="logo">
+        <a href="index.html">Gallery Café</a>
+      </div>
+      <ul>
+        <li>
+          <a href="index.html"><i class="fas fa-home"></i> Home</a>
+        </li>
+        <li>
+          <a href="items.html"><i class="fas fa-utensils"></i> Menu</a>
+        </li>
+        <li>
+          <a href="./PHP/acount_create.php"
+            ><i class="fas fa-user"></i> Profile</a
+          >
+        </li>
+      </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <header>
+        <h1>Admin Dashboard</h1>
+        <div class="user-wrapper">
+          <div>
+            <h4>Admin</h4>
+            <small>Administrator</small>
+          </div>
+        </div>
+      </header>
+
+      <!-- Overview Section -->
+      <section class="overview">
+        <h2>Overview</h2>
+        <div class="overview-cards">
+          <div class="overview-card">
+            <i class="fas fa-chart-line"></i>
+            <div>
+              <h3>1,200</h3>
+              <p>Visitors Today</p>
+            </div>
+          </div>
+          <div class="overview-card">
+            <i class="fas fa-dollar-sign"></i>
+            <div>
+              <h3>$8,500</h3>
+              <p>Revenue Today</p>
+            </div>
+          </div>
+          <div class="overview-card">
+            <i class="fas fa-users"></i>
+            <div>
+              <h3>50</h3>
+              <p>New Accounts</p>
+            </div>
+          </div>
+          <div class="overview-card">
+            <i class="fas fa-hamburger"></i>
+            <div>
+              <h3>300</h3>
+              <p>Orders Today</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Cards Section -->
+      <section class="cards">
+        <div class="card-single">
+          <div>
+            <h3>Accounts</h3>
+            <p>Manage account creation for staff members</p>
+            <button onclick="window.location.href='./PHP/acount_create.php';">
+              Manage Accounts
+            </button>
+          </div>
+          <div>
+            <i class="fas fa-user-friends"></i>
+          </div>
+        </div>
+
+        <div class="card-single">
+          <div>
+            <h3>Food Items</h3>
+            <p>Manage food items, add, delete, or edit food items</p>
+            <button onclick="window.location.href='./PHP/ADMIN.php';">
+              Food Details
+            </button>
+          </div>
+          <div>
+            <i class="fas fa-utensils"></i>
+          </div>
+        </div>
+      </section>
+
+      <!-- Notifications Section -->
+      <section class="notifications">
+        <h2>Notifications</h2>
+        <ul class="notification-list">
+          <li class="notification-item">
+            <i class="fas fa-bell"></i>
+            New order placed for Table 5
+          </li>
+          <li class="notification-item">
+            <i class="fas fa-bell"></i>
+            User John Doe created an account
+          </li>
+          <li class="notification-item">
+            <i class="fas fa-bell"></i>
+            Inventory updated: Chicken stock low
+          </li>
+          <li class="notification-item">
+            <i class="fas fa-bell"></i>
+            New feedback received from Table 3
+          </li>
+          <li class="notification-item">
+            <i class="fas fa-bell"></i>
+            Reservation confirmed for Table 10
+          </li>
+          <li class="notification-item">
+            <i class="fas fa-bell"></i>
+            New order placed for Table 8
+          </li>
+        </ul>
+      </section>
+
+      <!-- Footer -->
+      <footer>
+        <div class="footer-content">
+          <h4>Gallery Café</h4>
+          <p>Admin Panel</p>
+          <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-linkedin"></i></a>
+          </div>
+          <p>Made with <i class="fas fa-heart"></i> by your team</p>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>

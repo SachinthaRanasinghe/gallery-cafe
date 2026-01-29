@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <!--recognizable characters-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>JNTU Hyderabad</title>
+    <!--Tab title-->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css"
+    />
+    <link rel="stylesheet" href="styles.css" />
+
+    <!--linking style sheet-->
+  </head>
+  <body>
+
+
+    <!-- Header Section -->
+    <section class="header">
+      <nav>
+        <a
+          href="index.html"
+          style="
+            color: #fff;
+            text-decoration: none;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-decoration: underline;
+          "
+        >
+          Gallery Café
+        </a>
+        <div class="nav-links" id="navLinks">
+          <i class="fa fa-times" onclick="hideMenu()"></i>
+          <ul>
+            <li><a href="index.html">HOME</a></li>
+            <li><a href="aboutUs.html">ABOUT</a></li>
+            <li><a href="items.html">MENU</a></li>
+            <li><a href="Reservation.html">RESERVATION</a></li>
+            <li><a href="contactUs.html">CONTACT</a></li>
+            
+            <li><a href="Home.html" class="hero-btn">SIGNOUT</a></li>
+            
+          </ul>
+        </div>
+        <i class="fa fa-bars" onclick="showMenu()"></i>
+      </nav>
+
+      <div class="text-box">
+        <h1 style="font-style: italic">WELCOME TO</h1>
+        <h1 style="font-style: italic">Gallery Café</h1>
+        <p>
+          Savor Artfully Crafted Cuisine, Where Every Bite Tells a Story
+        
+      </div>
+    </section>
+
+  
+    
+
+   
+    <section class="cousin">
+      <h1 style="text-align: center">cousin types</h1>
+      <p style="text-align: center">
+        View our green, diverse and cheerful campus.
+      </p>
+      <div class="row" style="display: flex; justify-content: space-between;">
+        <div class="cousin-col" style="position: relative; width: 30%;">
+            <img src="images/SL_food.jpeg" alt="Sri Lankan Food" style="width: 100%; height: 200px; object-fit: cover;" />
+            <div class="layer" style="position: absolute; bottom: 0; background: rgba(0, 0, 0, 0.5); color: #fff; width: 100%; text-align: center;">
+                <h3>SRI LANKAN FOOD</h3>
+            </div>
+        </div>
+        <div class="cousin-col" style="position: relative; width: 30%;">
+            <img src="images/chineese_food.jpeg" alt="Chinese Food" style="width: 100%; height: 200px; object-fit: cover;" />
+            <div class="layer" style="position: absolute; bottom: 0; background: rgba(0, 0, 0, 0.5); color: #fff; width: 100%; text-align: center;">
+                <h3>CHINESE FOOD</h3>
+            </div>
+        </div>
+        <div class="cousin-col" style="position: relative; width: 30%;">
+            <img src="images/italic_food.jpeg" alt="Italian Food" style="width: 100%; height: 200px; object-fit: cover;" />
+            <div class="layer" style="position: absolute; bottom: 0; background: rgba(0, 0, 0, 0.5); color: #fff; width: 100%; text-align: center;">
+                <h3>ITALIAN FOOD</h3>
+            </div>
+        </div>
+    </div>
+    
+      </div>
+    </section>
+
+    <section class="facilities">
+      <h1>Our Facilities</h1>
+      <p>World class facilities to bring out the best in our students.</p>
+      <div class="row">
+        <div
+          class="row"
+          style="
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 20px;
+            background-color: #f9f9f9;
+          "
+        >
+          <div
+            class="facilities-col"
+            style="
+              flex: 1;
+              text-align: center;
+              background-color: #fff;
+              padding: 15px;
+              border-radius: 10px;
+              box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            "
+          >
+            <img
+              src="images/Outdoor Patio.jpeg"
+              alt="Outdoor Patio"
+              class="facilities-col-img"
+              style="
+                width: 100%;
+                height: 200px;
+                object-fit: cover;
+                border-radius: 10px 10px 0 0;
+              "
+            />
+            <h3 style="margin: 10px 0; color: #333">Outdoor Patio</h3>
+            <p style="color: #666">
+              A scenic spot to enjoy your refreshments in the fresh air.
+            </p>
+          </div>
+          <div
+            class="facilities-col"
+            style="
+              flex: 1;
+              text-align: center;
+              background-color: #fff;
+              padding: 15px;
+              border-radius: 10px;
+              box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            "
+          >
+            <img
+              src="images/parking.jpeg"
+              alt="Our Parking"
+              class="facilities-col-img"
+              style="
+                width: 100%;
+                height: 200px;
+                object-fit: cover;
+                border-radius: 10px 10px 0 0;
+              "
+            />
+            <h3 style="margin: 10px 0; color: #333">Our Parking</h3>
+            <p style="color: #666">Convenient on-site parking for customers.</p>
+          </div>
+          <div
+            class="facilities-col"
+            style="
+              flex: 1;
+              text-align: center;
+              background-color: #fff;
+              padding: 15px;
+              border-radius: 10px;
+              box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            "
+          >
+            <img
+              src="images/cafeteria.jpg"
+              alt="Tasty And Healthy Food"
+              class="facilities-col-img"
+              style="
+                width: 100%;
+                height: 200px;
+                object-fit: cover;
+                border-radius: 10px 10px 0 0;
+              "
+            />
+            <h3 style="margin: 10px 0; color: #333">Tasty And Healthy Food</h3>
+            <p style="color: #666">
+              Offering a variety of foods, beverages, and healthy options.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+   
+
+    <!-- Call to Action Section -->
+    <section class="cta">
+      <h1>Contact us for know abou us more <br />Anywhere From The World</h1>
+      <a href="contactUs.html" class="hero-btn">CONTACT US</a>
+    </section>
+
+    <!-- Popup Login Section -->
+    <div id="overlay" onclick="closeLoginPopup();"></div>
+    <div id="login-popup">
+      <span class="close-btn" onclick="closeLoginPopup();">&times;</span>
+      <div class="login_form">
+        <h3>Login to your account</h3>
+        <div class="login_option">
+          <div class="option">
+            <a href="#"
+              ><img src="images/google.png" alt="google" />Sign up with
+              Google</a
+            >
+          </div>
+          <div class="option">
+            <a href="#"
+              ><img src="images/FB.png" alt="facebook" />Sign up with
+              Facebook</a
+            >
+          </div>
+        </div>
+        <p>or login with email</p>
+        <div class="separator"><span>OR</span></div>
+        <form action="./PHP/Login.php" method="POST">
+          <div class="input_box">
+            <label for="email">Email</label>
+            <input
+              type="email"
+              name="email"
+              id="email"
+              placeholder="Enter your email"
+              required
+            />
+          </div>
+          <div class="input_box">
+            <label for="password">Password</label>
+            <input
+              type="password"
+              name="password"
+              id="password"
+              placeholder="Enter your password"
+              required
+            />
+          </div>
+          <button type="submit">Login</button>
+        </form>
+
+        <div class="sign_up">
+          <p>Don't have an account? <a href="Registration.html">Sign Up</a></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <section class="footer">
+      <h4>ABOUT US</h4>
+      <p>Gallery cafe</p>
+      
+      <div class="icons">
+        <i class="fa fa-facebook"></i>
+        <i class="fa fa-twitter"></i>
+        <i class="fa fa-instagram"></i>
+        <i class="fa fa-linkedin"></i>
+      </div>
+      <p>Made with <i class="fa fa-heart-o"></i></p>
+    </section>
+
+    <!-- JavaScript for menu toggle and login popup -->
+    <script>
+      var navLinks = document.getElementById("navLinks");
+
+      function showMenu() {
+        navLinks.style.right = "0";
+      }
+
+      function hideMenu() {
+        navLinks.style.right = "-200px";
+      }
+
+      function openLoginPopup() {
+        document.getElementById("overlay").style.display = "block";
+
+        document.getElementById("login-popup").style.display = "block";
+      }
+
+      function closeLoginPopup() {
+        document.getElementById("overlay").style.display = "none";
+        document.getElementById("login-popup").style.display = "none";
+      }
+    </script>
+  </body>
+</html>
