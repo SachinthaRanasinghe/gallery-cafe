@@ -42,7 +42,7 @@ Before you begin, ensure you have the following installed:
 
 ### Step 1: Clone the Repository
 ```bash
-git clone https://github.com/yourusername/gallery-cafe.git
+git clone https://github.com/SachinthaRanasinghe/gallery-cafe.git
 cd gallery-cafe
 ```
 
